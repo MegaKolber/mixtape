@@ -21,7 +21,31 @@ svg .prop{cursor:default;outline:none}svg .prop .art{pointer-events:none}svg .hi
 .badge{position:absolute;left:12px;top:12px;z-index:2;background:#241c2cda;color:#f4d5b8;padding:6px 10px;border-radius:5px;letter-spacing:.12em;font:10px monospace;pointer-events:none}
 .outcome{margin:2px 0 10px;min-height:3em;color:#f2d9bf}.caption{min-height:0}.controls{margin-top:12px}
 @media(max-width:520px){.stage{aspect-ratio:960/590}.badge{top:6px;left:6px}.caption{font-size:16px}}
-</style></head>
+
+/* Screen-fit layout: keep the entire experience visible at ordinary laptop sizes.
+   Small/zoomed windows may scroll rather than clipping accessible controls. */
+body{padding:clamp(10px,1.8vh,18px) clamp(12px,3vw,30px);gap:0;min-height:100svh}
+main{margin:0 auto;min-width:0}
+header{min-height:16px;gap:8px;font-size:clamp(9px,1.1vw,11px)}
+header span{text-align:right}
+h1{font-size:clamp(25px,min(4.7vw,5.8vh),52px);margin:8px 0 3px;line-height:1.08}
+p{line-height:1.35;margin:4px 0}
+.sub{font-size:clamp(12px,1.6vh,15px)}
+.controls{gap:8px;flex-shrink:0;margin-top:4px}
+button,input{min-height:40px;padding:9px 14px}
+.caption{font-size:clamp(14px,2.1vh,20px);line-height:1.35;min-height:0;max-width:none;margin:5px 0 6px}
+.stage{margin:12px 0 10px;min-height:0}
+@media(max-height:590px){h1{font-size:clamp(23px,min(4.2vw,5.7vh),35px)}button,input{min-height:34px;padding:6px 10px}.stage{margin:7px 0 6px}.caption{font-size:14px}}
+
+main{display:flex;flex-direction:column;align-items:stretch;min-height:0;height:calc(100svh - 2 * clamp(10px,1.8vh,18px))}
+main>header,main>h1,main>p,main>.controls,main>.progress{flex-shrink:0}
+.stage{height:auto;aspect-ratio:auto;flex:1 1 0;min-height:150px;max-height:690px;width:100%}
+@media(max-height:460px){main{height:auto;min-height:calc(100svh - 20px)}.stage{flex:0 0 auto;height:220px}}
+
+#room{width:100%;height:100%;display:block}
+.stage{max-height:600px}
+.outcome{margin:3px 0 4px;min-height:2.5em;line-height:1.35;font-size:clamp(12px,1.65vh,15px)}
+.stage{align-self:center;width:min(100%,max(240px,calc(184.615svh - 483px)))}@media(max-width:600px) and (orientation:portrait){.stage{flex:0 0 auto;height:auto;aspect-ratio:960/590;min-height:0;max-height:none}}</style></head>
 <body><main><header><a href="index.html">◀ Mixtape / Side A</a><span>Track 03 · Jim Croce</span></header><h1>Time in a Bottle</h1><p class="sub">A perfectly ordinary afternoon. About to go spectacularly wrong.</p>
 <div class="stage" id="stage"><span class="badge" id="badge">THE NEXT SECOND</span><svg id="room" viewBox="0 0 960 520" preserveAspectRatio="xMidYMid meet" aria-label="Illustrated studio, with movable objects" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="wall" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#e9bfaa"/><stop offset="1" stop-color="#bfa2ac"/></linearGradient><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#76889e"/><stop offset="1" stop-color="#e4ba96"/></linearGradient><linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a8838b"/><stop offset="1" stop-color="#755968"/></linearGradient><pattern id="halftone" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r="1.25" fill="#5e405a" opacity=".36"/></pattern><pattern id="rugpattern" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 13L13 0 26 13 13 26Z" fill="none" stroke="#c18f88" opacity=".42"/></pattern><radialGradient id="light"><stop stop-color="#ffe1a4" stop-opacity=".56"/><stop offset="1" stop-color="#ffe1a4" stop-opacity="0"/></radialGradient></defs>

@@ -1,4 +1,14 @@
-# Project status — V0.4 third iteration
+# Project status — V0.5 fourth iteration
+
+## Fourth iteration (V0.5)
+- All six track layouts and cassette index now use viewport-responsive stage heights and compact controls. Embedded SVG scenes preserve their proportions; volume controls use actual SVG coordinates. Screen measured without page scrolling on 1363×936, 1280×720 and 1024×640; also checked 390×760 and adjusted the last 1-pixel phone scroll.
+- 04 private gift-only: corrected door apertures, facade/window/foundation layering, reception desk occlusion, hair silhouette and speech bubbles anchored to interactive details or people. Bottom narration remains accessible but is visually hidden.
+- 05 private gift-only: three user-supplied photographs and three original illustrated keepsakes, with personalized captions, flip/drag/rewind behavior, and embedded local image data. Public placeholder track stays unchanged except screen-fit styling.
+- A new private ZIP contains six independently launchable HTML tracks and the cassette index. User photos and personal details are not in GitHub.
+
+### Fourth-iteration verification
+- Chrome: checked no page overflow across all seven gift pages at desktop and compact laptop viewport sizes; tested compact memory flip, comic outcome, independent sound volume, and gift track links. Verified all three supplied images loaded, dragging and flipping independently, reception dialogue bubble, and exterior fixes at the four locations.
+- All standalone scripts pass syntax checks and archive links resolve locally. Actual physical USB and Safari/Windows remain to be confirmed.
 
 ## Third iteration (V0.4)
 - 01: extra absurd launch infrastructure and a coordinated countdown/ignition. All dolphins orient upward during powered ascent, with visible flames and exhaust, recede into space, then twinkle at their disappearance points.
