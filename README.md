@@ -5,7 +5,7 @@ Six songs. Six little worlds. An offline interactive-storytelling project by Kol
 ## Try it
 Download ZIP from the repository's Code menu, extract the whole folder, then open index.html in Chrome, Edge, Firefox or Safari. Or double-click any of the six numbered HTML files directly. Each is self-contained; no installation, server, accounts or internet connection is required. Keep the HTML files together if you want the navigation links to work. Copy the folder to a USB drive for testing.
 
-This is a development edition, not the final personal gift. No protected recordings or compositions are included. The sound track uses quiet original environmental sound synthesis, started only on interaction. Song names are thematic labels.
+This is the public-safe V0.3 development source, not the personal gift. The separate gift ZIP uses numbered song-title and artist filenames plus an optional cassette index. No protected recordings or compositions are included. The experiences use original environmental sound effects, including warm synthesized Foley in Track 06, started only on interaction. Song names are thematic labels.
 
 ## Development
 Plain HTML, CSS and JavaScript; edit any track file directly and reload. No build system or external dependencies. See [project status](STATUS.md) for the roadmap.

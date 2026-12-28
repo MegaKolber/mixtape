@@ -1,7 +1,216 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>06 · The Sound of Silence</title><style>*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;min-height:100svh;background:var(--bg,#131b22);color:var(--ink,#f6f0da);font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:clamp(16px,4vw,44px);gap:20px}main{width:min(100%,1000px)}header{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted,#b6c2bf);letter-spacing:.14em;text-transform:uppercase;font-size:11px}header a{color:inherit;text-decoration:none}h1{font-size:clamp(29px,5vw,60px);line-height:1.04;margin:18px 0 8px;letter-spacing:-.045em}p{line-height:1.6;margin:8px 0}button,input{font:inherit}button{cursor:pointer;border:1px solid #ffffff35;background:var(--button,#22343a);border-radius:12px;color:inherit;padding:12px 18px;min-height:44px;transition:background .2s,transform .2s}button:hover{background:var(--hover,#3a5658)}button:active{transform:scale(.97)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e4c77e;outline-offset:4px}button[disabled]{cursor:default;opacity:.45}button[aria-pressed=true]{background:var(--accent,#c7d7a0);color:#142027;border-color:transparent}input{min-height:44px;padding:10px;background:#111a20;border:1px solid #ffffff45;color:#fff;border-radius:8px}small,.sub{color:var(--muted,#b6c2bf)}.stage{position:relative;isolation:isolate;border:1px solid #ffffff27;border-radius:22px;overflow:hidden;margin:24px 0 16px;min-height:300px;box-shadow:0 18px 60px #0005}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.caption{min-height:3.5em;font-size:clamp(16px,2vw,22px);max-width:65ch;line-height:1.5}.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted,#b6c2bf)}.tag{border:1px solid #ffffff25;border-radius:99px;padding:5px 10px;font-size:10px;color:var(--muted)}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}:root{--accent:#82b2f1}
-:root{--bg:#141d31;--ink:#e6edf2;--muted:#a5b7ce;--button:#293b58;--hover:#394d70}.stage{height:clamp(340px,49vw,520px);background:linear-gradient(#19283d 0 69%,#273644 69%);border:7px solid #263750}.floor{position:absolute;bottom:0;width:100%;height:29%;background:repeating-linear-gradient(0deg,#273644 0 30px,#31465b 31px 32px)}.roomobj{position:absolute;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;color:#b8cce0;padding:8px;border:1px solid #7999b444;border-radius:8px;background:#24334c;box-shadow:0 6px 16px #1015216e;touch-action:manipulation}.roomobj span{font-size:clamp(10px,1.5vw,14px);letter-spacing:.08em}.roomobj i{font-size:clamp(23px,5.7vw,54px);font-style:normal}.roomobj[aria-pressed=true]{background:#516d8a;color:#f3e7c8;box-shadow:0 0 30px #86bed349;border-color:#adc9d6}.rain{top:8%;left:6%;width:31%;height:46%;background:linear-gradient(160deg,#344861,#142438);border:8px solid #101d2e}.rain:before{content:'';position:absolute;top:4%;height:90%;left:49%;width:3px;background:#182738}.rain[aria-pressed=true]{background:repeating-linear-gradient(105deg,#526a89,#526a89 5px,#8fb2cf 6px,#526a89 8px,#526a89 12px);background-size:100% 31px;animation:rain .7s linear infinite}.fan{top:38%;left:47%;width:18%;height:26%;background:#0e1b2b;border:6px solid #35455d}.clock{top:7%;left:72%;width:15%;height:25%;border-radius:50%;aspect-ratio:1}.keyboard{top:71%;left:42%;width:31%;height:15%;background:repeating-linear-gradient(90deg,#27354e 0 10px,#546b87 11px 13px)}.vent{top:7%;left:44%;width:20%;height:17%;background:repeating-linear-gradient(#445b71 0 3px,#18263c 4px 9px)}.cup{top:63%;left:79%;width:14%;height:21%;background:#534e5b}.door{top:39%;left:7%;width:21%;height:48%;border:6px solid #3b5066;background:#29374a}.car{top:36%;left:72%;width:18%;height:19%;background:#223c57}.deskline{position:absolute;left:37%;right:5%;top:86%;height:9px;background:#80695d;box-shadow:0 10px #403b44}.meter{display:flex;align-items:center;gap:3px;min-width:75px}.meter i{width:4px;height:12px;background:#465977;border-radius:4px}.meter i.on{background:#a5c4d6;animation:pulse 1.7s ease-in-out infinite alternate}@keyframes rain{to{background-position:0 31px}}@keyframes pulse{to{height:24px}}</style></head>
-<body><main><header><a href="index.html">◀ Mixtape / Side B</a><span>Track 06 · prototype</span></header><h1>The Sound of Silence</h1><p class="sub">An empty lab, after everyone else has gone home.</p>
-<div class="stage"><div class="floor"></div><div class="deskline"></div><button class="roomobj rain" data-s="rain" aria-pressed="false"><i>☂</i><span>Window rain</span></button><button class="roomobj fan" data-s="fan" aria-pressed="false"><i>◉</i><span>Computer fan</span></button><button class="roomobj clock" data-s="clock" aria-pressed="false"><i>◷</i><span>Clock</span></button><button class="roomobj keyboard" data-s="keys" aria-pressed="false"><span>Keyboard</span></button><button class="roomobj vent" data-s="vent" aria-pressed="false"><span>Ventilation</span></button><button class="roomobj cup" data-s="cup" aria-pressed="false"><i>☕</i><span>Cup</span></button><button class="roomobj door" data-s="steps" aria-pressed="false"><i>▯</i><span>Footsteps</span></button><button class="roomobj car" data-s="car" aria-pressed="false"><i>↔</i><span>Passing cars</span></button></div><p class="caption" id="quiet" aria-live="polite">Click on something in the room. Listen.</p><div class="controls"><button id="mute">Stop all sounds</button><label for="volume">Volume</label><input type="range" min="0" max="100" value="55" id="volume"><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><p class="sub">Use headphones if you like. All sounds are original, synthesized ambience.</p></main><script>const $=q=>document.querySelector(q);const $$=q=>[...document.querySelectorAll(q)];const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));let ctx;async function sound(){if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')await ctx.resume();return ctx}function burst(f=650,vol=.035,d=.1,type='sine'){sound().then(a=>{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.65,t+d);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.01)}).catch(()=>{})}function drag(el,container,{enabled=()=>true,onEnd=()=>{},onMove=()=>{}}={}){let d=null;el.addEventListener('pointerdown',e=>{if(!enabled()||e.button!==0)return;const r=container.getBoundingClientRect(),b=el.getBoundingClientRect();d={id:e.pointerId,x:e.clientX,y:e.clientY,l:b.left-r.left,t:b.top-r.top,moved:false};el.setPointerCapture(e.pointerId)});el.addEventListener('pointermove',e=>{if(!d||d.id!==e.pointerId)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.hypot(dx,dy)<5&&!d.moved)return;d.moved=true;const l=clamp(d.l+dx,0,container.clientWidth-el.offsetWidth),t=clamp(d.t+dy,0,container.clientHeight-el.offsetHeight);el.style.left=l/container.clientWidth*100+'%';el.style.top=t/container.clientHeight*100+'%';onMove(el)});function end(e){if(!d||d.id!==e.pointerId)return;const m=d.moved;d=null;onEnd(m,el)}el.addEventListener('pointerup',end);el.addEventListener('pointercancel',e=>{d=null})}
-
-let master,noise;const active=new Map(),seen=new Set();function setup(a){if(master)return;master=a.createGain();master.gain.value=Number($('#volume').value)/100;master.connect(a.destination);noise=a.createBuffer(1,Math.floor(a.sampleRate*3),a.sampleRate);let d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}function noiseNode(a,f,type='lowpass'){const s=a.createBufferSource(),filter=a.createBiquadFilter();s.buffer=noise;s.loop=true;filter.type=type;filter.frequency.value=f;filter.Q.value=.45;s.connect(filter);s.start();return [s,filter]}function impulse(a,g,f,v,d,kind='sine'){let o=a.createOscillator(),e=a.createGain(),t=a.currentTime;o.type=kind;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.72,t+d);e.gain.setValueAtTime(.001,t);e.gain.linearRampToValueAtTime(v,t+.009);e.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(e).connect(g);o.start();o.stop(t+d+.02)}async function start(k,b){let a;try{a=await sound();setup(a)}catch(e){$('#quiet').textContent='Audio is unavailable in this browser.';return}if(b.getAttribute('aria-pressed')!=='true'||active.has(k))return;const g=a.createGain();g.gain.value=.001;g.gain.linearRampToValueAtTime(1,a.currentTime+.3);g.connect(master);let sources=[],timer=null;const settings={rain:[4200,'lowpass',.035],fan:[350,'lowpass',.037],vent:[150,'lowpass',.062],car:[180,'lowpass',.04]};if(settings[k]){let [f,kind,v]=settings[k],[s,filter]=noiseNode(a,f,kind);let level=a.createGain();level.gain.value=v;filter.connect(level).connect(g);sources.push(s);if(k==='car'){level.gain.value=.001;timer=setInterval(()=>{const t=a.currentTime;level.gain.cancelScheduledValues(t);level.gain.setValueAtTime(.001,t);level.gain.linearRampToValueAtTime(.085,t+1.7);level.gain.linearRampToValueAtTime(.001,t+4.5)},5500)}}else{let cfg={clock:[650,.035,.045,1000,'triangle'],keys:[1200,.02,.035,270,'square'],cup:[920,.035,.23,4300,'sine'],steps:[135,.058,.18,690,'triangle']}[k];let [f,v,d,ms,kind]=cfg;const hit=()=>impulse(a,g,f*(.9+Math.random()*.2),v,d,kind);hit();timer=setInterval(hit,ms)}active.set(k,{g,sources,timer});seen.add(k);update()}function stop(k){const n=active.get(k);if(!n)return;clearInterval(n.timer);n.g.gain.cancelScheduledValues(ctx.currentTime);n.g.gain.setTargetAtTime(.001,ctx.currentTime,.045);setTimeout(()=>{n.sources.forEach(s=>{try{s.stop()}catch{} });n.g.disconnect()},260);active.delete(k)}function update(){const count=active.size;$$('.meter i').forEach((b,i)=>{b.classList.toggle('on',i<count);b.style.animationDelay=i*.13+'s'});$('#quiet').textContent=seen.size>=5?"Even when nothing is playing, there's still something to listen to.":count?'Little by little, the room comes alive.':'Click on something in the room. Listen.'}$$('[data-s]').forEach(b=>b.onclick=async()=>{let k=b.dataset.s,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));if(on)await start(k,b);else stop(k);update()});$('#mute').onclick=()=>{$$('[data-s]').forEach(b=>{b.setAttribute('aria-pressed','false');stop(b.dataset.s)});update()};$('#volume').oninput=()=>{if(master)master.gain.setTargetAtTime(Number($('#volume').value)/100,ctx.currentTime,.05)};window.addEventListener('pagehide',()=>{active.forEach((_,k)=>stop(k));if(ctx)ctx.close()});</script></body></html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>06 · The Sound of Silence</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#e8dcc7;--muted:#b6aa97;--gold:#d5ba86;--bg:#241f1b}
+body{margin:0;background:radial-gradient(ellipse at 50% 20%,#3c3027 0,#241f1b 67%);color:var(--ink);font-family:system-ui,sans-serif;min-height:100svh;padding:clamp(14px,4vw,36px)}
+main{max-width:1080px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;text-transform:uppercase;letter-spacing:.17em;color:var(--muted)}
+header a{color:inherit;text-decoration:none}
+h1{font:400 clamp(32px,6vw,67px)/1.03 Georgia,serif;letter-spacing:-.046em;margin:18px 0 7px}
+p{line-height:1.6;margin:7px 0}.sub{color:var(--muted);font-size:clamp(12px,1.7vw,15px)}
+.stage{position:relative;margin:24px 0 14px;border:1px solid #b29a6d49;border-radius:15px;overflow:hidden;box-shadow:0 25px 70px #0007;isolation:isolate;background:#624c3c}
+svg.scene{display:block;width:100%;height:auto;aspect-ratio:1000/620;user-select:none;-webkit-user-select:none}
+.hot{cursor:pointer;outline:none;touch-action:none}
+.hot .outline{fill:none;stroke:#f7dab3;stroke-width:3;stroke-dasharray:4 7;stroke-linecap:round;opacity:0;transition:opacity .25s;pointer-events:none}
+.hot:hover .outline,.hot:focus-visible .outline{opacity:.7}.hot.on .outline{opacity:.35;stroke-dasharray:none}
+.hot .dial{opacity:0;transition:opacity .2s}.hot.on .dial,.hot:hover .dial,.hot:focus-visible .dial{opacity:1}
+.hot .activefx{opacity:0;transition:opacity .55s}.hot.on .activefx{opacity:1}
+.hot .window-drop{animation:drizzle 1.7s linear infinite paused}
+.hot.on .window-drop{animation-play-state:running}
+.hot.on .fanblade{animation:spin 2.4s linear infinite;transform-origin:center;transform-box:fill-box}
+.hot.on .steam{animation:steam 2.2s ease-in-out infinite}.hot.on .keyglow{animation:keys 1.4s steps(4) infinite}
+.hot.on .clockhand{animation:tick 60s steps(60) infinite;transform-box:view-box;transform-origin:801px 91px}
+.hot.on .curtain{animation:curtain 3.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:top}
+.hot.on .walkglow{animation:foot 6s ease-in-out infinite}
+.hot.on .car{animation:car 7s linear infinite}
+@keyframes drizzle{from{transform:translateY(-22px)}to{transform:translateY(22px)}}
+@keyframes spin{to{transform:rotate(1turn)}}@keyframes steam{0%{transform:translateY(4px);opacity:.15}50%{opacity:.65}100%{transform:translateY(-15px);opacity:.05}}
+@keyframes keys{50%{opacity:.25}}@keyframes tick{to{transform:rotate(1turn)}}@keyframes curtain{to{transform:skewX(3deg)}}
+@keyframes foot{0%,100%{opacity:.05}45%{opacity:.7}70%{opacity:.08}}@keyframes car{from{transform:translateX(-70px)}to{transform:translateX(260px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#bubble{position:absolute;display:flex;align-items:center;gap:6px;z-index:3;max-width:98%;color:#392e24;background:#f1dbb8;border:1px solid #e4c58e;box-shadow:0 5px 16px #0005;padding:5px 7px 5px 9px;border-radius:9px;transform:translate(-50%,0);white-space:nowrap;font-size:11px}
+#bubble[hidden]{display:none}.bubble-info{display:flex;flex-direction:column;line-height:1.25;margin-right:4px}.bubble-info strong{font:600 12px Georgia,serif}
+#bubble button{padding:0;width:27px;height:27px;border:1px solid #b4986b;border-radius:6px;background:transparent;color:#392e24;font:600 19px Georgia,serif;cursor:pointer}
+#bubble button:hover{background:#d7ba89}.caption{font:italic clamp(17px,2.4vw,25px)/1.4 Georgia,serif;min-height:3em;margin:16px 0 6px;color:#e7d4ad}
+.controls{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:8px}
+.mute{appearance:none;background:none;border:1px solid #9c876a;color:var(--ink);padding:10px 14px;border-radius:6px;font:inherit;cursor:pointer}
+.mute:hover{background:#514334}button:focus-visible,a:focus-visible{outline:2px solid #ffce88;outline-offset:3px}
+@media(max-width:600px){#bubble{font-size:9px;gap:3px;padding:4px}.bubble-info strong{font-size:10px}#bubble button{width:24px;height:24px}.stage{margin-top:16px}}
+</style></head>
+<body><main>
+<header><a href="index.html">◀ Mixtape / Side B</a><span>Track 06 · prototype</span></header>
+<h1>The Sound of Silence</h1><p class="sub">The last light is still on. Stay a while.</p>
+<div class="stage" id="stage">
+<svg class="scene" viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="An illustrated, quiet room at night. Explore objects to hear their sounds.">
+<defs>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#725947"/><stop offset="1" stop-color="#483a33"/></linearGradient>
+ <linearGradient id="window" x2="0" y2="1"><stop stop-color="#25373d"/><stop offset="1" stop-color="#556260"/></linearGradient>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#957054"/><stop offset=".3" stop-color="#6e503d"/><stop offset="1" stop-color="#4d372d"/></linearGradient>
+ <radialGradient id="warm"><stop stop-color="#f5c675" stop-opacity=".45"/><stop offset="1" stop-color="#e4b96d" stop-opacity="0"/></radialGradient>
+ <linearGradient id="screen" x2=".8" y2="1"><stop stop-color="#687e70"/><stop offset="1" stop-color="#263d39"/></linearGradient>
+ <pattern id="grain" width="73" height="22" patternUnits="userSpaceOnUse"><path d="M0 2h25m15 10h31M8 17h13" stroke="#211f1a" stroke-width=".7" opacity=".15"/></pattern>
+ <clipPath id="streetclip"><rect x="68" y="351" width="266" height="65" rx="2"/></clipPath>
+ <clipPath id="windowclip"><rect x="75" y="55" width="295" height="231" rx="4"/></clipPath>
+</defs>
+<!-- architecture and shadows -->
+<rect width="1000" height="620" fill="url(#wall)"/><rect y="441" width="1000" height="179" fill="#3e342c"/>
+<path d="M0 447H1000M0 458H1000" stroke="#342b25" stroke-width="5"/>
+<path d="M0 505H1000M0 562H1000M112 444 10 620M298 444 272 620M487 444v176M668 444l54 176M847 444l147 176" stroke="#655142" stroke-width="2" opacity=".58"/>
+<rect x="37" y="32" width="374" height="276" rx="8" fill="#322822" opacity=".8"/>
+<!-- rain: frame, night, raindrops -->
+<g class="hot" data-s="rain" data-label="Window rain" tabindex="0" role="button" aria-pressed="false" aria-label="Window rain" data-x="222" data-y="303">
+ <rect x="52" y="39" width="341" height="263" rx="5" fill="#a18c6e" stroke="#43362c" stroke-width="8"/>
+ <rect x="75" y="55" width="295" height="231" fill="url(#window)"/>
+ <g clip-path="url(#windowclip)">
+  <path d="M75 237 99 216 129 227 161 185 189 202 239 233 272 205 302 218 339 188 390 205V286H75z" fill="#384a47"/>
+  <path d="M75 246 141 243 180 256 219 235 280 249 342 239 370 259V287H75z" fill="#283c36"/>
+  <circle cx="312" cy="83" r="17" fill="#d1c6a0" opacity=".8"/>
+  <g fill="#d6c38a" opacity=".72"><rect x="103" y="240" width="11" height="5"/><rect x="158" y="241" width="5" height="5"/><rect x="327" y="248" width="8" height="4"/></g>
+  <g class="activefx" opacity="0" stroke="#b3c9c0" stroke-width="2.3" stroke-linecap="round">
+  <path class="window-drop" d="M90 62l-7 24m35 20-6 25m34-75-7 28m28 72-6 29m41-125-7 32m46 47-5 29m40-110-7 22m32 92-6 24m27-170-7 27m16 134-6 32m-215 31-7 27m110-15-6 33m80-11-6 32m-114-162-7 24m52 42-6 24m-82-84-7 20"/>
+  <path d="M80 283q40-9 70-2t65 1 84-2 71 1" opacity=".5"/>
+  </g>
+ </g>
+ <path d="M223 54V287M75 173H370" stroke="#9c886b" stroke-width="8"/><rect x="42" y="289" width="360" height="15" rx="3" fill="#b49b73"/>
+ <rect class="outline" x="47" y="33" width="352" height="275" rx="8"/>
+</g>
+<!-- curtains / ventilation -->
+<g class="hot" data-s="vent" data-label="Ventilation" tabindex="0" role="button" aria-pressed="false" aria-label="Ventilation" data-x="440" data-y="106">
+ <rect x="418" y="49" width="131" height="58" rx="7" fill="#493e32" stroke="#91765b" stroke-width="3"/>
+ <path d="M429 61h110M429 72h110M429 83h110M429 94h110" stroke="#a38b6c" stroke-width="3" stroke-linecap="round"/>
+ <g class="activefx" stroke="#dccbb3" opacity=".45" fill="none" stroke-linecap="round"><path class="curtain" d="M444 115q18 18-2 41M479 115q18 20 0 43M515 115q18 14 2 41"/></g>
+ <rect class="outline" x="411" y="43" width="145" height="70" rx="9"/>
+</g>
+<g fill="#c4a887" opacity=".72"><path d="M24 32h39l-7 66 11 188H15Z"/><path d="M372 32h40l9 254h-49l5-116z"/></g>
+<g stroke="#94785f" stroke-width="1.8" fill="none"><path d="M31 40 25 278m20-240-8 241m354-241 10 242m-17-240 6 240"/></g>
+<!-- empty wall and clock -->
+<g class="hot" data-s="clock" data-label="Clock" tabindex="0" role="button" aria-pressed="false" aria-label="Clock" data-x="801" data-y="142">
+ <circle cx="801" cy="91" r="45" fill="#382f27" opacity=".5"/><circle cx="801" cy="91" r="40" fill="#b79d77" stroke="#543f31" stroke-width="6"/>
+ <circle cx="801" cy="91" r="32" fill="#e3cda1"/>
+ <path d="M801 62v7m0 44v7m29-29h-7m-44 0h-7" stroke="#5c4b38" stroke-width="2" stroke-linecap="round"/>
+ <path d="M801 91 783 84m18 7 8-20" stroke="#4a4034" stroke-width="4" stroke-linecap="round"/>
+ <path class="clockhand" d="M801 91 816 105" stroke="#a36d50" stroke-width="1.6" stroke-linecap="round"/>
+ <circle class="outline" cx="801" cy="91" r="48"/>
+</g>
+<!-- door / distant footsteps -->
+<g class="hot" data-s="steps" data-label="Distant footsteps" tabindex="0" role="button" aria-pressed="false" aria-label="Distant footsteps" data-x="897" data-y="309">
+ <path d="M837 443V158h113v285" fill="#67513e" stroke="#392f27" stroke-width="8"/>
+ <rect x="847" y="169" width="92" height="251" fill="#2d3330"/>
+ <path d="M848 169h83l-3 251h-80z" fill="#584437"/>
+ <path d="M856 183h63v74h-63zm0 88h63v134h-63z" stroke="#87664b" stroke-width="2" fill="#604c3a"/>
+ <circle cx="918" cy="297" r="4.5" fill="#e4bc78"/>
+ <path d="M930 173h9v248h-9" fill="#c49f6a" opacity=".2"/>
+ <path class="activefx walkglow" d="M932 173h7v247h-7M929 420h19l27 29h-43z" fill="#e5bd80"/>
+ <rect class="outline" x="829" y="151" width="129" height="296" rx="3"/>
+</g>
+<!-- desk lamp background -->
+<ellipse cx="585" cy="260" rx="298" ry="265" fill="url(#warm)" pointer-events="none"/>
+<path d="M584 323h-85m40 0v-84l-50-64" stroke="#bea277" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M453 155h55l31 37h-111z" fill="#c6a577" stroke="#70583c" stroke-width="3"/>
+<path d="M434 193h99" stroke="#f6d59d" stroke-width="4" stroke-linecap="round"/><ellipse cx="539" cy="329" rx="58" ry="8" fill="#544336"/>
+<path d="M605 146h105v104H605z" fill="#594a39" stroke="#9b7a50" stroke-width="4"/><path d="M613 222 635 183 659 207 682 180 701 222z" fill="#899077"/><path d="M613 228h89" stroke="#c4b096"/>
+<!-- desk -->
+<path d="M355 358h458l38 35-20 19H334l-12-18z" fill="url(#wood)" stroke="#3f3028" stroke-width="4"/>
+<path d="M346 412h22v168h-22zm459 0h22v168h-22z" fill="#4d382c"/>
+<path d="M349 417h474v17H349z" fill="#6f513c"/><path d="M335 401h501" stroke="#bb916b" stroke-width="3"/>
+<!-- computer fan -->
+<g class="hot" data-s="fan" data-label="Computer fan" tabindex="0" role="button" aria-pressed="false" aria-label="Computer fan" data-x="754" data-y="350">
+ <rect x="723" y="230" width="65" height="135" rx="6" fill="#453d34" stroke="#c4ac85" stroke-width="3"/>
+ <path d="M731 238h49v13h-49z" fill="#695b48"/><circle cx="755" cy="285" r="21" fill="#211f1c" stroke="#8c7d68" stroke-width="2"/>
+ <g class="fanblade" fill="#918372"><path d="M755 281q-26-20-13-16 17 3 16 15m2 7q26 20 13 16-17-3-16-15m-1-8q20-26 16-13-3 17-15 16m-7 2q-20 26-16 13 3-17 15-16"/></g>
+ <circle cx="755" cy="285" r="4" fill="#b2a18a"/><path d="M737 325h37m-37 8h37m-37 8h37" stroke="#85735e" stroke-width="2"/><circle class="activefx" cx="776" cy="353" r="3" fill="#a3b69d"/>
+ <rect class="outline" x="716" y="224" width="78" height="148" rx="9"/>
+</g>
+<!-- monitor -->
+<path d="M551 213h145v120H551z" fill="#4b4136" stroke="#d3ba93" stroke-width="5" stroke-linejoin="round"/>
+<rect x="562" y="225" width="123" height="87" rx="7" fill="url(#screen)"/><path d="M576 240h58m-58 12h44m-44 12h72m-72 12h28" stroke="#a4b5a1" stroke-width="2" opacity=".45"/>
+<path d="M618 334v23m-35 1h70" stroke="#9e8669" stroke-width="7" stroke-linecap="round"/>
+<!-- keyboard -->
+<g class="hot" data-s="keys" data-label="Keyboard" tabindex="0" role="button" aria-pressed="false" aria-label="Keyboard" data-x="622" data-y="405">
+ <path d="M551 365h143l17 22H535z" fill="#625243" stroke="#cdb08b" stroke-width="3"/>
+ <g stroke="#d0b792" stroke-width="2.3" stroke-linecap="round"><path d="M552 372h133m-140 7h150m-122 6h94"/><path d="M568 366v13m15-13v13m16-13v13m16-13v13m16-13v13m16-13v13m16-13v13m16-13v13"/></g>
+ <g class="activefx keyglow" fill="#e9d4a4"><rect x="584" y="369" width="9" height="5"/><rect x="646" y="377" width="9" height="5"/><rect x="668" y="369" width="9" height="5"/></g>
+ <path class="outline" d="M548 359h150l22 34H529z"/>
+</g>
+<!-- cup -->
+<g class="hot" data-s="cup" data-label="Coffee cup" tabindex="0" role="button" aria-pressed="false" aria-label="Coffee cup" data-x="421" data-y="391">
+ <ellipse cx="431" cy="381" rx="43" ry="11" fill="#c2a37e" stroke="#614936" stroke-width="2"/>
+ <path d="M448 344q29-6 29 9t-27 18" fill="none" stroke="#bda47f" stroke-width="7"/>
+ <path d="M399 339h54l-5 35q-19 11-42-1z" fill="#b8a282" stroke="#7d654d" stroke-width="2"/>
+ <ellipse cx="426" cy="340" rx="27" ry="8" fill="#675241" stroke="#d6bc95" stroke-width="4"/>
+ <path d="M432 347 442 320" stroke="#e0c4a4" stroke-width="3" stroke-linecap="round"/>
+ <g class="activefx" fill="none" stroke="#e9d8b8" stroke-width="3" stroke-linecap="round"><path class="steam" d="M416 322q-10-10 0-22t0-21"/><path class="steam" d="M435 315q10-9 3-18t0-19" style="animation-delay:-.9s"/></g>
+ <rect class="outline" x="386" y="306" width="99" height="89" rx="12"/>
+</g>
+<!-- street through low second window / passing cars -->
+<g class="hot" data-s="car" data-label="Passing cars" tabindex="0" role="button" aria-pressed="false" aria-label="Passing cars" data-x="206" data-y="407">
+ <rect x="55" y="337" width="294" height="94" rx="5" fill="#423a2e" stroke="#977a58" stroke-width="4"/>
+ <rect x="68" y="351" width="266" height="65" rx="2" fill="#354b48"/>
+ <path d="M68 391h266v25H68z" fill="#282f2a"/><path d="M83 403h22m25 0h24m20 0h25m20 0h24m21 0h25" stroke="#b0a380" stroke-width="1" opacity=".45"/>
+ <g class="activefx" clip-path="url(#streetclip)"><path class="car" d="M80 390l5-7h23l7 7h9v9H75v-7z M122 394h12" stroke="#b39d71" fill="#836950" stroke-width="2"/></g>
+ <path class="outline" d="M49 332h305v105H49z"/>
+</g>
+<!-- floor rug, chair, little personal things -->
+<path d="M129 487h267l56 94H72z" fill="#8d6a53" opacity=".8"/><path d="M140 501h247l39 66H100z" fill="none" stroke="#c6a78a" stroke-width="2"/>
+<path d="M490 449q-25-40 5-49h94q22 4 11 41l-9 71h-98z" fill="#6d6551" stroke="#a08a67" stroke-width="4"/>
+<ellipse cx="543" cy="568" rx="69" ry="10" fill="#302920" opacity=".5"/><path d="M540 512v43m-50 5h100m-50-7-35 12m35-12 35 12" stroke="#9d8a71" stroke-width="7" stroke-linecap="round"/>
+<path d="M110 328h35m-17 0v-13m70 9h27m-14 0v-8" stroke="#9f8b6b" stroke-width="3"/>
+<rect width="1000" height="620" fill="url(#grain)" pointer-events="none" opacity=".35"/>
+<!-- invisible hit surfaces and dial indicators added by script -->
+</svg>
+<div id="bubble" hidden><div class="bubble-info"><strong id="bubble-label"></strong><span id="bubble-volume"></span></div><button id="vol-minus" aria-label="Lower object volume">−</button><button id="vol-plus" aria-label="Raise object volume">+</button></div>
+</div>
+<p class="caption" id="quiet" aria-live="polite">Nothing needs to happen here.</p>
+<div class="controls"><p class="sub">Touch an object to hear it. Drag up or down to change its volume, or use its + and − buttons. Keyboard: Enter and ↑/↓.</p><button class="mute" id="mute">Quiet the room</button></div>
+<p class="sub">Original, softly synthesized environmental sounds. No music.</p>
+</main>
+<script>
+const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)], clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const scene=$('svg.scene'),stage=$('#stage'),bubble=$('#bubble');
+const objects=$$('.hot'),active=new Map(),seen=new Set();let context,master,current=null,timer;
+const state=Object.fromEntries(objects.map(e=>[e.dataset.s,{el:e,on:false,volume:.55,token:0}]));
+const SVG='http://www.w3.org/2000/svg';
+for(const e of objects){const dial=document.createElementNS(SVG,'g');dial.setAttribute('class','dial');dial.setAttribute('pointer-events','none');const x=Number(e.dataset.x),y=Number(e.dataset.y)-13;dial.setAttribute('transform','translate('+x+' '+y+')');dial.innerHTML='<circle r="10" fill="#44352d" stroke="#efd1a0" stroke-width="1.5"/><path class="needle" d="M0 0v-7" stroke="#f1d59a" stroke-linecap="round" stroke-width="2"/>';e.append(dial)}
+function audio(){if(!context){context=new (window.AudioContext||window.webkitAudioContext)();master=context.createGain();master.gain.value=.72;const limiter=context.createDynamicsCompressor();limiter.threshold.value=-15;limiter.knee.value=20;limiter.ratio.value=3;master.connect(limiter).connect(context.destination)}return context.resume().then(()=>context)}
+const buffers=new Map();
+// Original Foley synthesized at the sample level, not melodies or musical recordings.
+function renderSound(key){if(buffers.has(key))return buffers.get(key);const sr=context.sampleRate,duration={rain:10,fan:5.5,vent:8,car:17,clock:8,keys:12,cup:17,steps:19}[key],n=Math.round(sr*duration),buf=context.createBuffer(1,n,sr),d=buf.getChannelData(0);
+let smooth=0,slow=0,seed=key.split('').reduce((a,c)=>a+c.charCodeAt(0),0)+33;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};let clicks=[];
+function event(time,vol,kind){clicks.push({time,vol,kind})}
+if(key==='clock')for(let i=0;i<8;i++)event(.5+i, .5+i%2*.14,'tick');
+if(key==='keys'){for(let t=.5;t<duration-1;){const count=2+Math.floor(random()*7);for(let i=0;i<count;i++)event(t+i*.13+random()*.05,.35+random()*.25,'key');t+=count*.15+.6+random()*1.4}}
+if(key==='cup'){for(let base of [2,9.8])for(let j=0;j<5;j++)event(base+j*.5+random()*.09,.16+random()*.14,'clink')}
+if(key==='steps'){for(let j=0;j<9;j++)event(2+j*.54,.48*Math.sin((j+1)/10*Math.PI),'step');for(let j=0;j<6;j++)event(12+j*.63,.31*Math.sin((j+1)/7*Math.PI),'step')}
+for(let i=0;i<n;i++){const t=i/sr,white=(random()*2-1);smooth+=.045*(white-smooth);slow+=.0018*(white-slow);let v=0;
+ if(key==='rain')v=(white*.12+smooth*.42+slow*.4)*(.65+.16*Math.sin(t*.9)+.13*Math.sin(t*2.6)); 
+ if(key==='fan')v=smooth*.31+slow*.53+Math.sin(t*Math.PI*2*80)*.018*(.8+.2*Math.sin(t*Math.PI*2*2.2));
+ if(key==='vent')v=slow*.8+smooth*.18+Math.sin(t*Math.PI*2*58)*.013;
+ if(key==='car'){const env=.68*Math.exp(-Math.pow((t-4)/1.1,2))+.48*Math.exp(-Math.pow((t-12)/1.7,2));v=env*(slow*1.6+smooth*.37+Math.sin(t*Math.PI*2*(77+2*Math.sin(t)))*.022)}
+ d[i]=v;
+}
+// scatter little rain hits
+if(key==='rain')for(let j=0;j<420;j++){const start=Math.floor(random()*n),len=Math.round(sr*(.01+random()*.06)),vol=.045+random()*.09;for(let k=0;k<len;k++){const u=k/len;d[(start+k)%n]+=(random()*2-1)*vol*Math.exp(-u*5)*Math.min(1,k/12)}}
+for(const ev of clicks){const start=Math.floor(ev.time*sr),len=Math.min(n-start,Math.floor(sr*(ev.kind==='clink'?.36:ev.kind==='step'?.29:.095)));let lp=0;const pitch=ev.kind==='clink'?820+random()*160:ev.kind==='tick'?640:ev.kind==='key'?260+random()*230:58;for(let i=0;i<len;i++){const t=i/sr,noise=random()*2-1;lp+=.04*(noise-lp);const attack=Math.min(t/.004,1),decay=Math.exp(-t/(ev.kind==='clink'?.075:ev.kind==='step'?.062:.018));let f;
+ if(ev.kind==='clink')f=(Math.sin(t*Math.PI*2*pitch)+.32*Math.sin(t*Math.PI*2*pitch*2.76)+.14*noise)*.12;
+ else if(ev.kind==='tick')f=.15*noise+.12*Math.sin(t*Math.PI*2*pitch);
+ else if(ev.kind==='key')f=.14*noise+.23*lp+.09*Math.sin(t*Math.PI*2*pitch);
+ else f=.6*lp+.12*Math.sin(t*Math.PI*2*pitch);
+ d[start+i]+=ev.vol*attack*decay*f}}
+const edge=Math.floor(sr*.08);for(let i=0;i<edge;i++){d[i]*=i/edge;d[n-1-i]*=i/edge}
+buffers.set(key,buf);return buf}
+async function start(k){const s=state[k],token=++s.token;try{const a=await audio();if(!s.on||s.token!==token)return;const source=a.createBufferSource(),gain=a.createGain();source.buffer=renderSound(k);source.loop=true;gain.gain.value=0;source.connect(gain).connect(master);source.start();gain.gain.setTargetAtTime(s.volume,a.currentTime,.12);active.set(k,{source,gain});}catch{if(s.on&&s.token===token){s.on=false;paint(k);$('#quiet').textContent='Sound is unavailable in this browser.'}}}
+function stop(k){const s=state[k];s.token++;const a=active.get(k);if(!a)return;active.delete(k);try{a.gain.gain.cancelScheduledValues(context.currentTime);a.gain.gain.setTargetAtTime(0,context.currentTime,.07);a.source.stop(context.currentTime+.4);a.source.onended=()=>{a.source.disconnect();a.gain.disconnect()}}catch{}}
+function paint(k){const s=state[k];s.el.classList.toggle('on',s.on);s.el.setAttribute('aria-pressed',String(s.on));s.el.setAttribute('aria-label',s.el.dataset.label+', '+Math.round(s.volume*100)+'% volume');s.el.querySelector('.needle').setAttribute('transform','rotate('+(-125+s.volume*250)+')')}
+function caption(){const n=Object.values(state).filter(s=>s.on).length;$('#quiet').textContent=seen.size>=5?"Even when nothing is playing, there's still something to listen to.":n===0?'Nothing needs to happen here.':n===1?'A small sound, in a big quiet room.':'The room is slowly coming alive.'}
+function toggle(k){const s=state[k];s.on=!s.on;if(s.on){seen.add(k);start(k)}else stop(k);paint(k);caption()}
+function show(k){current=k;clearTimeout(timer);const s=state[k];$('#bubble-label').textContent=s.el.dataset.label;$('#bubble-volume').textContent=Math.round(s.volume*100)+'% · '+(s.on?'playing':'quiet');bubble.hidden=false;const sceneRect=scene.getBoundingClientRect(),r=stage.getBoundingClientRect();let x=Number(s.el.dataset.x)/1000*sceneRect.width+sceneRect.left-r.left;let y=Number(s.el.dataset.y)/620*sceneRect.height+sceneRect.top-r.top;x=clamp(x,bubble.offsetWidth/2+4,r.width-bubble.offsetWidth/2-4);y=clamp(y,4,r.height-bubble.offsetHeight-4);bubble.style.left=x+'px';bubble.style.top=y+'px';timer=setTimeout(()=>{if(!bubble.contains(document.activeElement))bubble.hidden=true},4500)}
+function volume(k,v){const s=state[k];s.volume=clamp(v,0,1);const a=active.get(k);if(a)a.gain.gain.setTargetAtTime(s.volume,context.currentTime,.07);paint(k);show(k)}
+for(const e of objects){const k=e.dataset.s;let p=null;e.addEventListener('pointerdown',ev=>{if(ev.button!==0)return;e.setPointerCapture(ev.pointerId);p={id:ev.pointerId,y:ev.clientY,x:ev.clientX,vol:state[k].volume,drag:false};ev.preventDefault()});e.addEventListener('pointermove',ev=>{if(!p||p.id!==ev.pointerId)return;if(Math.abs(ev.clientY-p.y)>7){p.drag=true;volume(k,p.vol+(p.y-ev.clientY)/105)}});e.addEventListener('pointerup',ev=>{if(!p||p.id!==ev.pointerId)return;const drag=p.drag;p=null;if(!drag)toggle(k);show(k)});e.addEventListener('pointercancel',()=>p=null);e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();toggle(k);show(k)}else if(['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].includes(ev.key)){ev.preventDefault();volume(k,state[k].volume+(['ArrowUp','ArrowRight'].includes(ev.key)?.1:-.1))}});e.addEventListener('focus',()=>show(k));e.addEventListener('wheel',ev=>{if(!state[k].on)return;ev.preventDefault();volume(k,state[k].volume+(ev.deltaY<0?.1:-.1))},{passive:false});paint(k)}
+$('#vol-minus').onclick=()=>{if(current)volume(current,state[current].volume-.1)};
+$('#vol-plus').onclick=()=>{if(current)volume(current,state[current].volume+.1)};
+$('#mute').onclick=()=>{for(const k in state){state[k].on=false;stop(k);paint(k)}bubble.hidden=true;caption()};
+window.addEventListener('resize',()=>{if(current&&!bubble.hidden)show(current)});
+window.addEventListener('pagehide',()=>{if(context&&context.state==='running')context.suspend()});
+window.addEventListener('pageshow',ev=>{if(ev.persisted&&context&&[...active].length)context.resume()});
+</script></body></html>

@@ -1,6 +1,19 @@
-# Project status — V0.2 interaction prototypes
+# Project status — V0.3 second iteration
 
-## Current progress
+## Second iteration (V0.3)
+- 01: three animated dolphins pursue food; eight bite-driven escalating illustrated stages, then an upward camera move from water through sky to space with receding dolphins and original SFX.
+- 02: eight preset dates plus Today; local date computed from the device, humorous randomized dispatches for custom dates, mechanical feedback, charging indicators and a gift-only personal memory dictionary.
+- 03: a single illustrated study with six distinct draggable objects, freeze/resume, coffee spill, falling records, papers and cable mishaps, outcome-dependent animation and rewind. Positions are kept in one coordinate system; a drag owns only one object.
+- 04: the personalized walking experience is developed in a separate private gift copy, not committed here. The public source remains the generic prototype until its creator reviews publishing permissions.
+- 05: preserved; personal memories still to be supplied privately.
+- 06: warm illustrated room, eight environmental sound effects, volume drag and local +/- controls on individual objects, corresponding active animations, quiet-all. All sounds are original synthesized environmental Foley, not recorded samples or songs.
+- Gift ZIP: six independently launchable HTML tracks named with track number, full title and artist, plus cassette index. Delivered privately; no new public portfolio deployment.
+
+### Second-iteration verification
+- Desktop Chrome: dolphin feed stages, departure and reset; date presets, today response and non-repeating custom dispatch; independent coffee movement, laptop unaffected, new outcome and rewind; private day-off walk through all five scenes; renamed gift index navigation, five independent sound toggles, rain volume adjustment without affecting fan, and quiet-all.
+- Node syntax checks for every page; simulated interaction tests for feed, drag/freeze, walking and audio buffer checks. All gift index links resolve to local files. Direct file:// and USB launch on macOS/Windows, and actual speaker/headphone quality remain to be tested on hardware.
+
+## Previous progress
 - V0.1 foundation: six stand-alone HTML pages, offline-first design, development index, no dependencies.
 - V0.2 first mechanic pass: all six tracks have interactive prototypes, pending creator feedback.
   1. Aquarium: feed fish; comic escalating developments and a space departure.
@@ -24,7 +37,7 @@
 - Later: a read-only public-safe edition and a personal USB edition with independent, accurately labeled HTML files. Custom icons differ across operating systems; use honest file extensions rather than disguising an executable.
 
 ## Roadmap
-- V0.3: refine walking controller, environment transitions, art direction, lived-in moments.
+- V0.3: implemented the second iteration, including private walking centerpiece pass. Review the gift copy and iterate selectively.
 - V0.4: personalize locally, add original sound effects and polish.
 - V0.5: test independent file launches, offline use and both OS/browser workflows.
 - V1.0: package and verify gift copy.
