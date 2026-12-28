@@ -1,4 +1,16 @@
-# Project status — V0.3 second iteration
+# Project status — V0.4 third iteration
+
+## Third iteration (V0.4)
+- 01: extra absurd launch infrastructure and a coordinated countdown/ignition. All dolphins orient upward during powered ascent, with visible flames and exhaust, recede into space, then twinkle at their disappearance points.
+- 03: original comic-book framing and visual effects. Outcome-dependent cracked smoking laptop, shattered records, scattered paperwork and a cable stumble; safe placements avoid corresponding damage. Independent dragging and rewind preserved.
+- 04: private gift-only walking track: fixed sign lettering, a visible clock, keyboard and on-screen A/D/W/S movement, context-sensitive E interactions, four small walk-in interiors with fade transitions and interactive park details; kite visibly climbs when helped. No jumping. No private script, identity, or character assets committed.
+- 05: preserve placeholder memory desk until supplied personal images and captions.
+- 06: synchronized 80 BPM environmental layers, a quiet original harmonic bed which grows with additional active objects, independent volume and mute preserved; no actual song or recording.
+- Gift ZIP rebuilt privately; six title-and-artist filenames, index. No portfolio deployment.
+
+### Third-iteration verification
+- Desktop Chrome: all dolphin feed stages, upward visible engines, orbit and twinkles; default comic damage and safe coffee placement outcome, independent laptop position; all four private interiors with keyboard entry/exit, Jake interaction and kite lift; all eight musical objects, independent volume and quiet-all.
+- Simulated tests: dolphin powered orientation and exhaust, conditional comic effects, four interior transition paths, 16 original 12-second sound buffers and combined peak. All archive scripts pass syntax checks and all index links resolve locally. Hardware USB launches and subjective headphone evaluation remain untested.
 
 ## Second iteration (V0.3)
 - 01: three animated dolphins pursue food; eight bite-driven escalating illustrated stages, then an upward camera move from water through sky to space with receding dolphins and original SFX.

@@ -163,7 +163,7 @@ svg.scene{display:block;width:100%;height:auto;aspect-ratio:1000/620;user-select
 </div>
 <p class="caption" id="quiet" aria-live="polite">Nothing needs to happen here.</p>
 <div class="controls"><p class="sub">Touch an object to hear it. Drag up or down to change its volume, or use its + and − buttons. Keyboard: Enter and ↑/↓.</p><button class="mute" id="mute">Quiet the room</button></div>
-<p class="sub">Original, softly synthesized environmental sounds. No music.</p>
+<p class="sub">Original, softly synthesized environmental sounds. Let the layers find their rhythm together.</p>
 </main>
 <script>
 const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)], clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -174,42 +174,59 @@ const SVG='http://www.w3.org/2000/svg';
 for(const e of objects){const dial=document.createElementNS(SVG,'g');dial.setAttribute('class','dial');dial.setAttribute('pointer-events','none');const x=Number(e.dataset.x),y=Number(e.dataset.y)-13;dial.setAttribute('transform','translate('+x+' '+y+')');dial.innerHTML='<circle r="10" fill="#44352d" stroke="#efd1a0" stroke-width="1.5"/><path class="needle" d="M0 0v-7" stroke="#f1d59a" stroke-linecap="round" stroke-width="2"/>';e.append(dial)}
 function audio(){if(!context){context=new (window.AudioContext||window.webkitAudioContext)();master=context.createGain();master.gain.value=.72;const limiter=context.createDynamicsCompressor();limiter.threshold.value=-15;limiter.knee.value=20;limiter.ratio.value=3;master.connect(limiter).connect(context.destination)}return context.resume().then(()=>context)}
 const buffers=new Map();
-// Original Foley synthesized at the sample level, not melodies or musical recordings.
-function renderSound(key){if(buffers.has(key))return buffers.get(key);const sr=context.sampleRate,duration={rain:10,fan:5.5,vent:8,car:17,clock:8,keys:12,cup:17,steps:19}[key],n=Math.round(sr*duration),buf=context.createBuffer(1,n,sr),d=buf.getChannelData(0);
+const BPM=80,BEAT=60/BPM,BAR=BEAT*4,DURATION=BAR*4;let roomStart=null;
+// All layers share a quiet four-bar transport. Foley provides the percussion;
+// a little in-tune resonance blooms only as the room fills up.
+const chordNotes=[[50,57,60,64],[53,60,64,69],[55,62,64,71],[48,55,62,64]];
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function renderSound(key){if(buffers.has(key))return buffers.get(key);
+const sr=context.sampleRate,n=Math.round(sr*DURATION),buf=context.createBuffer(1,n,sr),d=buf.getChannelData(0),tone=context.createBuffer(1,n,sr),music=tone.getChannelData(0);
 let smooth=0,slow=0,seed=key.split('').reduce((a,c)=>a+c.charCodeAt(0),0)+33;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};let clicks=[];
-function event(time,vol,kind){clicks.push({time,vol,kind})}
-if(key==='clock')for(let i=0;i<8;i++)event(.5+i, .5+i%2*.14,'tick');
-if(key==='keys'){for(let t=.5;t<duration-1;){const count=2+Math.floor(random()*7);for(let i=0;i<count;i++)event(t+i*.13+random()*.05,.35+random()*.25,'key');t+=count*.15+.6+random()*1.4}}
-if(key==='cup'){for(let base of [2,9.8])for(let j=0;j<5;j++)event(base+j*.5+random()*.09,.16+random()*.14,'clink')}
-if(key==='steps'){for(let j=0;j<9;j++)event(2+j*.54,.48*Math.sin((j+1)/10*Math.PI),'step');for(let j=0;j<6;j++)event(12+j*.63,.31*Math.sin((j+1)/7*Math.PI),'step')}
-for(let i=0;i<n;i++){const t=i/sr,white=(random()*2-1);smooth+=.045*(white-smooth);slow+=.0018*(white-slow);let v=0;
- if(key==='rain')v=(white*.12+smooth*.42+slow*.4)*(.65+.16*Math.sin(t*.9)+.13*Math.sin(t*2.6)); 
- if(key==='fan')v=smooth*.31+slow*.53+Math.sin(t*Math.PI*2*80)*.018*(.8+.2*Math.sin(t*Math.PI*2*2.2));
- if(key==='vent')v=slow*.8+smooth*.18+Math.sin(t*Math.PI*2*58)*.013;
- if(key==='car'){const env=.68*Math.exp(-Math.pow((t-4)/1.1,2))+.48*Math.exp(-Math.pow((t-12)/1.7,2));v=env*(slow*1.6+smooth*.37+Math.sin(t*Math.PI*2*(77+2*Math.sin(t)))*.022)}
- d[i]=v;
+function event(time,vol,kind,note=null){clicks.push({time,vol,kind,note})}
+for(let b=0;b<4;b++){const beat=b*4,ch=chordNotes[b];
+ if(key==='clock')for(let j=0;j<4;j++)event((beat+j)*BEAT+.03,j===0?.70:.49,'tick');
+ if(key==='keys')for(const [j,v] of (b%2?[[.5,.43],[1.5,.31],[1.75,.24],[3.5,.39]]:[[.5,.46],[1.25,.30],[2.5,.44],[3.5,.31]]))event((beat+j)*BEAT,v,'key');
+ if(key==='cup'){for(const [j,note] of (b%2?[[1.5,ch[2]+12],[3.5,ch[1]+12]]:[[.25,ch[3]+12],[2.5,ch[2]+12]]))event((beat+j)*BEAT,.33,'clink',note)}
+ if(key==='steps')for(const [j,v] of [[0,.58],[2,.47]])event((beat+j)*BEAT+.02,v,'step');
 }
-// scatter little rain hits
-if(key==='rain')for(let j=0;j<420;j++){const start=Math.floor(random()*n),len=Math.round(sr*(.01+random()*.06)),vol=.045+random()*.09;for(let k=0;k<len;k++){const u=k/len;d[(start+k)%n]+=(random()*2-1)*vol*Math.exp(-u*5)*Math.min(1,k/12)}}
-for(const ev of clicks){const start=Math.floor(ev.time*sr),len=Math.min(n-start,Math.floor(sr*(ev.kind==='clink'?.36:ev.kind==='step'?.29:.095)));let lp=0;const pitch=ev.kind==='clink'?820+random()*160:ev.kind==='tick'?640:ev.kind==='key'?260+random()*230:58;for(let i=0;i<len;i++){const t=i/sr,noise=random()*2-1;lp+=.04*(noise-lp);const attack=Math.min(t/.004,1),decay=Math.exp(-t/(ev.kind==='clink'?.075:ev.kind==='step'?.062:.018));let f;
- if(ev.kind==='clink')f=(Math.sin(t*Math.PI*2*pitch)+.32*Math.sin(t*Math.PI*2*pitch*2.76)+.14*noise)*.12;
- else if(ev.kind==='tick')f=.15*noise+.12*Math.sin(t*Math.PI*2*pitch);
- else if(ev.kind==='key')f=.14*noise+.23*lp+.09*Math.sin(t*Math.PI*2*pitch);
- else f=.6*lp+.12*Math.sin(t*Math.PI*2*pitch);
- d[start+i]+=ev.vol*attack*decay*f}}
-const edge=Math.floor(sr*.08);for(let i=0;i<edge;i++){d[i]*=i/edge;d[n-1-i]*=i/edge}
-buffers.set(key,buf);return buf}
-async function start(k){const s=state[k],token=++s.token;try{const a=await audio();if(!s.on||s.token!==token)return;const source=a.createBufferSource(),gain=a.createGain();source.buffer=renderSound(k);source.loop=true;gain.gain.value=0;source.connect(gain).connect(master);source.start();gain.gain.setTargetAtTime(s.volume,a.currentTime,.12);active.set(k,{source,gain});}catch{if(s.on&&s.token===token){s.on=false;paint(k);$('#quiet').textContent='Sound is unavailable in this browser.'}}}
-function stop(k){const s=state[k];s.token++;const a=active.get(k);if(!a)return;active.delete(k);try{a.gain.gain.cancelScheduledValues(context.currentTime);a.gain.gain.setTargetAtTime(0,context.currentTime,.07);a.source.stop(context.currentTime+.4);a.source.onended=()=>{a.source.disconnect();a.gain.disconnect()}}catch{}}
+for(let i=0;i<n;i++){const t=i/sr,white=random()*2-1;smooth+=.045*(white-smooth);slow+=.0018*(white-slow);let v=0,m=0;
+ const beat=t/BEAT,bar=Math.min(3,Math.floor(t/BAR)),phase=beat%1,off=beat*2%1,ch=chordNotes[bar],barT=t%BAR;
+ // Smooth chord transitions and no clicks at loop boundaries.
+ const swell=Math.sin(Math.PI*barT/BAR)**.65,breath=.65+.35*Math.cos(2*Math.PI*phase),tap=Math.exp(-off*8);
+ if(key==='rain'){v=(white*.10+smooth*.42+slow*.38)*(.67+.12*Math.sin(t*.9)+.1*Math.sin(t*2.6));m=(white*.07+smooth*.22)*tap*.56}
+ if(key==='fan'){v=smooth*.29+slow*.51+Math.sin(t*Math.PI*2*80)*.018*(.8+.2*Math.sin(t*Math.PI*2*2.2));const f=hz(ch[0]-12);m=(Math.sin(t*2*Math.PI*f)+.24*Math.sin(t*2*Math.PI*f*2))*.084*swell*(.77+.23*breath)}
+ if(key==='vent'){v=slow*.8+smooth*.18+Math.sin(t*Math.PI*2*58)*.013;let sum=0;for(let j=0;j<ch.length;j++){const f=hz(ch[j]+12);sum+=(Math.sin(t*2*Math.PI*f)+.12*Math.sin(t*2*Math.PI*f*2))*Math.sin(Math.PI*(barT/BAR))}m=sum*.018*swell}
+ if(key==='car'){const env=.64*Math.exp(-Math.pow((t-2.8)/1.1,2))+.48*Math.exp(-Math.pow((t-9.3)/1.5,2));v=env*(slow*1.6+smooth*.37+Math.sin(t*Math.PI*2*(77+2*Math.sin(t)))*.022);m=Math.sin(t*2*Math.PI*hz(ch[1]-12))*.048*env*swell}
+ d[i]=v;music[i]=m;
+}
+// Loose little rain impacts retain the natural texture under the shared pulse.
+if(key==='rain')for(let j=0;j<450;j++){const start=Math.floor(random()*n),len=Math.round(sr*(.01+random()*.06)),vol=.045+random()*.09;for(let k=0;k<len;k++){const u=k/len;d[(start+k)%n]+=(random()*2-1)*vol*Math.exp(-u*5)*Math.min(1,k/12)}}
+for(const ev of clicks){const start=Math.floor(ev.time*sr),len=Math.min(n-start,Math.floor(sr*(ev.kind==='clink'?.72:ev.kind==='step'?.29:.095)));let lp=0;const pitch=ev.kind==='clink'?820+random()*160:ev.kind==='tick'?640:ev.kind==='key'?260+random()*230:58;for(let i=0;i<len;i++){const t=i/sr,noise=random()*2-1;lp+=.04*(noise-lp);const attack=Math.min(t/.004,1),decay=Math.exp(-t/(ev.kind==='clink'?.075:ev.kind==='step'?.062:.018));let f,m=0;
+ if(ev.kind==='clink'){f=(Math.sin(t*Math.PI*2*pitch)+.32*Math.sin(t*Math.PI*2*pitch*2.76)+.14*noise)*.15;const p=hz(ev.note);m=(Math.sin(t*2*Math.PI*p)+.21*Math.sin(t*2*Math.PI*p*2))*Math.exp(-t/.19)*.52}
+ else if(ev.kind==='tick'){f=.15*noise+.12*Math.sin(t*Math.PI*2*pitch);m=.09*noise*decay}
+ else if(ev.kind==='key'){f=.14*noise+.23*lp+.09*Math.sin(t*Math.PI*2*pitch);m=.11*noise*decay}
+ else {f=.6*lp+.12*Math.sin(t*Math.PI*2*pitch);m=Math.sin(t*2*Math.PI*(53+18*Math.exp(-t*23)))*Math.exp(-t/.085)*.38}
+ d[start+i]+=ev.vol*attack*decay*f;music[start+i]+=ev.vol*attack*m}}
+const edge=Math.floor(sr*.01);for(let i=0;i<edge;i++){const fade=i/edge;d[i]*=fade;d[n-1-i]*=fade;music[i]*=fade;music[n-1-i]*=fade}
+const result={buf,tone};buffers.set(key,result);return result}
+function updateMusic(){const n=Object.values(state).filter(s=>s.on&&s.volume>.005).length;const amount=n<2?0:clamp((n-1)*.30,0,1);if(!context)return;for(const [k,a] of active){a.musicGain.gain.setTargetAtTime(amount*state[k].volume,context.currentTime,.62)}}
+async function start(k){const s=state[k],token=++s.token;try{const a=await audio();if(!s.on||s.token!==token)return;const {buf,tone}=renderSound(k);
+const source=a.createBufferSource(),music=a.createBufferSource(),gain=a.createGain(),musicGain=a.createGain();
+source.buffer=buf;music.buffer=tone;source.loop=music.loop=true;gain.gain.value=musicGain.gain.value=0;
+source.connect(gain).connect(master);music.connect(musicGain).connect(master);
+const when=a.currentTime+.045;if(roomStart===null)roomStart=when;const offset=((when-roomStart)%buf.duration+buf.duration)%buf.duration;
+source.start(when,offset);music.start(when,offset);gain.gain.setTargetAtTime(s.volume,when,.12);active.set(k,{source,gain,music,musicGain});updateMusic();
+}catch{if(s.on&&s.token===token){s.on=false;paint(k);$('#quiet').textContent='Sound is unavailable in this browser.'}}}
+function stop(k){const s=state[k];s.token++;const a=active.get(k);if(!a){updateMusic();return}active.delete(k);try{for(const g of [a.gain,a.musicGain]){g.gain.cancelScheduledValues(context.currentTime);g.gain.setTargetAtTime(0,context.currentTime,.07)}for(const [source,gain] of [[a.source,a.gain],[a.music,a.musicGain]]){source.stop(context.currentTime+.4);source.onended=()=>{source.disconnect();gain.disconnect()}}}catch{}updateMusic()}
 function paint(k){const s=state[k];s.el.classList.toggle('on',s.on);s.el.setAttribute('aria-pressed',String(s.on));s.el.setAttribute('aria-label',s.el.dataset.label+', '+Math.round(s.volume*100)+'% volume');s.el.querySelector('.needle').setAttribute('transform','rotate('+(-125+s.volume*250)+')')}
-function caption(){const n=Object.values(state).filter(s=>s.on).length;$('#quiet').textContent=seen.size>=5?"Even when nothing is playing, there's still something to listen to.":n===0?'Nothing needs to happen here.':n===1?'A small sound, in a big quiet room.':'The room is slowly coming alive.'}
+function caption(){const n=Object.values(state).filter(s=>s.on).length;$('#quiet').textContent=seen.size>=5?"Even when nothing is playing, there's still something to listen to.":n===0?'Nothing needs to happen here.':n===1?'A small sound, in a big quiet room.':n>=3?'The ordinary sounds are finding a rhythm together.':'The room is slowly coming alive.'}
 function toggle(k){const s=state[k];s.on=!s.on;if(s.on){seen.add(k);start(k)}else stop(k);paint(k);caption()}
 function show(k){current=k;clearTimeout(timer);const s=state[k];$('#bubble-label').textContent=s.el.dataset.label;$('#bubble-volume').textContent=Math.round(s.volume*100)+'% · '+(s.on?'playing':'quiet');bubble.hidden=false;const sceneRect=scene.getBoundingClientRect(),r=stage.getBoundingClientRect();let x=Number(s.el.dataset.x)/1000*sceneRect.width+sceneRect.left-r.left;let y=Number(s.el.dataset.y)/620*sceneRect.height+sceneRect.top-r.top;x=clamp(x,bubble.offsetWidth/2+4,r.width-bubble.offsetWidth/2-4);y=clamp(y,4,r.height-bubble.offsetHeight-4);bubble.style.left=x+'px';bubble.style.top=y+'px';timer=setTimeout(()=>{if(!bubble.contains(document.activeElement))bubble.hidden=true},4500)}
-function volume(k,v){const s=state[k];s.volume=clamp(v,0,1);const a=active.get(k);if(a)a.gain.gain.setTargetAtTime(s.volume,context.currentTime,.07);paint(k);show(k)}
+function volume(k,v){const s=state[k];s.volume=clamp(v,0,1);const a=active.get(k);if(a)a.gain.gain.setTargetAtTime(s.volume,context.currentTime,.07);updateMusic();paint(k);show(k)}
 for(const e of objects){const k=e.dataset.s;let p=null;e.addEventListener('pointerdown',ev=>{if(ev.button!==0)return;e.setPointerCapture(ev.pointerId);p={id:ev.pointerId,y:ev.clientY,x:ev.clientX,vol:state[k].volume,drag:false};ev.preventDefault()});e.addEventListener('pointermove',ev=>{if(!p||p.id!==ev.pointerId)return;if(Math.abs(ev.clientY-p.y)>7){p.drag=true;volume(k,p.vol+(p.y-ev.clientY)/105)}});e.addEventListener('pointerup',ev=>{if(!p||p.id!==ev.pointerId)return;const drag=p.drag;p=null;if(!drag)toggle(k);show(k)});e.addEventListener('pointercancel',()=>p=null);e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();toggle(k);show(k)}else if(['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].includes(ev.key)){ev.preventDefault();volume(k,state[k].volume+(['ArrowUp','ArrowRight'].includes(ev.key)?.1:-.1))}});e.addEventListener('focus',()=>show(k));e.addEventListener('wheel',ev=>{if(!state[k].on)return;ev.preventDefault();volume(k,state[k].volume+(ev.deltaY<0?.1:-.1))},{passive:false});paint(k)}
 $('#vol-minus').onclick=()=>{if(current)volume(current,state[current].volume-.1)};
 $('#vol-plus').onclick=()=>{if(current)volume(current,state[current].volume+.1)};
-$('#mute').onclick=()=>{for(const k in state){state[k].on=false;stop(k);paint(k)}bubble.hidden=true;caption()};
+$('#mute').onclick=()=>{for(const k in state){state[k].on=false;stop(k);paint(k)}bubble.hidden=true;roomStart=null;caption()};
 window.addEventListener('resize',()=>{if(current&&!bubble.hidden)show(current)});
 window.addEventListener('pagehide',()=>{if(context&&context.state==='running')context.suspend()});
 window.addEventListener('pageshow',ev=>{if(ev.persisted&&context&&[...active].length)context.resume()});
