@@ -1,0 +1,9 @@
+# Never commit gift-only material
+private/
+gift/
+gift-only/
+*.zip
+.DS_Store
+Thumbs.db
+.openai/
+dist/
